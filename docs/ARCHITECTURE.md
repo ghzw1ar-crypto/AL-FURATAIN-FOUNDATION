@@ -1,0 +1,2 @@
+# Architecture
+Proposed stack: React, TypeScript, Vite, Tailwind, shadcn/ui, Motion, Lucide, TanStack Query, React Router, i18next, Recharts, Supabase Auth/Postgres/Storage, PWA, Vitest and Playwright. Hosting TBD. Separate deployment and database per school; no central multi-tenant dashboard. Modules: auth, admin, teacher, parent, attendance, grades, learning, social, communication, reports. Shared UI, theme/config, domain services, migrations, tests and docs. No previous school data in reusable template.
