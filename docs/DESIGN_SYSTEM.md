@@ -1,0 +1,2 @@
+# Design system
+Primary #3459D1. Modern minimal, social-first, bento layout. Proposed IBM Plex Sans Arabic and Inter; Lucide icons. RTL/LTR, light/dark/system, responsive sidebar and mobile bottom navigation, reduced-motion support. Three onboarding screens, role selection before login, temporary logo. Parent navigation: home, study, attendance, messages, account. Admin and teacher interfaces responsive. Developer mark pending name.
