@@ -1,0 +1,2 @@
+# Security requirements
+Public repository: never commit credentials, service-role keys, real student records or private media. RLS default-deny on exposed tables; server-side role and assignment checks, guardian ownership, approved grade visibility. Private storage and authorized access. Student photo consent required. Admin identity verification for recovery. Audit sensitive changes; test backups and restore. Rate-limit student linking and store secrets hashed; avoid enumeration. Test cross-role and cross-student denial before release. Policies not implemented yet.
