@@ -38,10 +38,10 @@ dialog select{cursor:pointer}
 #msg{margin:8px 0;text-align:center}
 @media(max-width:570px){dialog{padding:14px}dialog>.row{padding-bottom:9px}.pupil{gap:7px;padding:9px 0}.student i{width:26px;height:26px;font-size:12px}.choices{width:100%;gap:5px}.choice{width:auto;flex:1;gap:4px;font-size:14px}#summary span{font-size:13px;gap:4px}#summary{gap:5px}#fields>button.primary{position:sticky;bottom:0;z-index:1;box-shadow:0 6px 0 6px white}}
 </style>
-<aside id="nav"></aside><main><header><button class="mobile" onclick="nav.classList.add('open')" aria-label="القائمة"><i data-lucide="menu"></i></button><h2>الرئيسية</h2><button class="push circle" aria-label="الإشعارات" onclick="show(8)"><i data-lucide="bell"></i></button><button onclick="show(9)"><span class="avatar circle">م</span><b class="desktop">معاينة المدرّس</b><i data-lucide="chevron-down"></i></button></header>
-<section class="hero"><div class="row date"><i data-lucide="calendar-days"></i>الأحد، 27 كانون الأول 2026</div><h1>بوابة المدرّس</h1><p>عندك اليوم <b>4 حصص</b> في مادة الرياضيات.</p><button class="primary" onclick="show(2)"><i data-lucide="clipboard-check"></i><span id="att">تسجيل الحضور</span></button></section>
+<aside id="nav"></aside><main><header><button class="mobile" onclick="nav.classList.add('open')" aria-label="القائمة"><i data-lucide="menu"></i></button><h2>الرئيسية</h2><button class="push circle" aria-label="الإشعارات" onclick="show(8)"><i data-lucide="bell"></i></button><button onclick="show(9)"><span class="avatar circle">أح</span><b class="desktop">أحمد حسن</b><i data-lucide="chevron-down"></i></button></header>
+<section class="hero"><div class="row date"><i data-lucide="calendar-days"></i>الأحد، 27 كانون الأول 2026</div><h1>صباح الخير، أستاذ أحمد</h1><p>عندك اليوم <b>4 حصص</b> في مادة الرياضيات.</p><button class="primary" onclick="show(2)"><i data-lucide="clipboard-check"></i><span id="att">تسجيل الحضور</span></button></section>
 <style>
-[hidden]{display:none!important}.compose,.postCard{margin-top:20px;padding:18px 22px}
+.compose,.postCard{margin-top:20px;padding:18px 22px}
 .compose{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
 .byline{display:flex;gap:10px;align-items:center}
 .byline strong{display:flex;align-items:center;gap:6px}
@@ -59,10 +59,7 @@ dialog select{cursor:pointer}
 #postError{color:#ad2738}
 @media(max-width:660px){.compose{gap:10px;padding:14px}.compose .byline{width:100%}.compose button{font-size:14px}.compose .prompt{min-width:120px;padding:12px}.compose .photoBtn{gap:5px}}
 </style>
-<article class="postCard"><h3>منشورات الشعبة</h3><form id="loginBox">
-<label for="rolePick">الحساب التجريبي</label><select id="rolePick" autocomplete="username"><option value="teacher">المدرّس</option><option value="parent">ولي الأمر</option><option value="admin">الإدارة</option></select>
-<label for="passInput">كلمة المرور</label><input id="passInput" type="password" autocomplete="current-password" required><button id="loginBtn" class="primary">دخول إلى المنشورات</button><small role="status" id="loginError"></small></form>
-<div id="liveBox" hidden><div class="compose"><div id="author"></div><button class="prompt publishOnly" onclick="writePost(false)">إنشاء منشور</button><button class="photoBtn publishOnly" onclick="writePost(true)">صورة واجب</button><button id="reloadBtn">تحديث</button><button id="logoutBtn">خروج</button></div><small id="note" role="status"></small></div></article>
+<article class="compose"><div id="author"></div><button class="prompt" onclick="writePost(false)"><i data-lucide="square-pen"></i>إنشاء منشور</button><button class="photoBtn" onclick="writePost(true)"><i data-lucide="image-plus"></i>صورة واجب</button></article>
 <section id="feed"></section>
 <dialog id="writer"><div class="row"><h3>إنشاء منشور</h3><button class="push" aria-label="إغلاق" onclick="writer.close()"><i data-lucide="x"></i></button></div>
 <form id="postForm"><div id="postAuthor"></div>
@@ -71,9 +68,9 @@ dialog select{cursor:pointer}
 <input type="file" hidden id="pic" accept="image/jpeg,image/png,image/webp">
 <div class="row"><button type="button" class="photoBtn" onclick="pic.click()"><i data-lucide="image-plus"></i>إضافة صورة</button><button id="discard" type="button" class="push" onclick="clearPhoto()">إزالة الصورة</button></div>
 <img hidden id="previewPic" alt="معاينة صورة الواجب">
-<small>النشر للشعبة التجريبية فقط. استخدم صورة للواجب دون صور أشخاص أو بيانات شخصية.</small><small id="postError" role="alert"></small>
-<button id="sendPost" class="primary"><i data-lucide="send"></i>نشر للشعبة</button></form></dialog>
-<div class="grid"><article><div class="row"><h3>حصص اليوم</h3><button class="link push" onclick="show(1)">الجدول الأسبوعي <i data-lucide="arrow-left"></i></button></div><div id="lessons"></div></article><article><h3>إجراءات سريعة</h3><div id="quick"></div></article></div><small style="margin:18px 4px">منشورات الشعبة مرتبطة بـ Supabase. بقية الأقسام معاينة محلية.</small></main>
+<small>معاينة محلية فقط. لن يصل المنشور للطلاب. استخدم صورة للواجب دون بيانات شخصية.</small><small id="postError" role="alert"></small>
+<button id="sendPost" class="primary"><i data-lucide="send"></i>نشر تجريبي</button></form></dialog>
+<div class="grid"><article><div class="row"><h3>حصص اليوم</h3><button class="link push" onclick="show(1)">الجدول الأسبوعي <i data-lucide="arrow-left"></i></button></div><div id="lessons"></div></article><article><h3>إجراءات سريعة</h3><div id="quick"></div></article></div><small style="margin:18px 4px">معاينة ببيانات تجريبية · التغييرات محلية على هذا الجهاز</small></main>
 <dialog id="modal"><div class="row"><h3 id="heading"></h3><button class="push" onclick="modal.close()" aria-label="إغلاق"><i data-lucide="x"></i></button></div><div id="panel"></div><p id="msg" role="status"></p></dialog>
 <script>/**
  * @license lucide v0.468.0 - ISC
@@ -109,7 +106,7 @@ document.getElementById('summary').innerHTML=states.map((s,i)=>'<span data-tone=
 }
 function show(n){
  nav.classList.remove('open');if(!n)return;modal.classList.toggle('roll',n===2);heading.innerHTML=ic(icons[n]|| (n===8?'bell':'user'))+names[n];msg.textContent='';
- panel.innerHTML=n===1?'<select style="margin-top:18px" onchange="week.innerHTML=schedule(+this.value)">'+opts(days)+'</select><div id="week">'+schedule()+'</div>':n===9?'<p>معاينة المدرّس · مدرّس الرياضيات</p><small>مدرسة الفراتين · حساب تجريبي</small>':n===8?'<p>لا توجد إشعارات جديدة</p>':'<form id="edit"><label for="group">الشعبة</label><select id="group">'+opts(cl)+'</select><div id="fields"></div></form>';
+ panel.innerHTML=n===1?'<select style="margin-top:18px" onchange="week.innerHTML=schedule(+this.value)">'+opts(days)+'</select><div id="week">'+schedule()+'</div>':n===9?'<p>أحمد حسن · مدرّس الرياضيات</p><small>مدرسة الفراتين · حساب تجريبي</small>':n===8?'<p>لا توجد إشعارات جديدة</p>':'<form id="edit"><label for="group">الشعبة</label><select id="group">'+opts(cl)+'</select><div id="fields"></div></form>';
  if(n>=2&&n<=7){
  group.value=1;
  function draw(){msg.textContent='';const k=n+'-'+group.value,roster=students.map((x,i)=>[x,['هدى عمر','خالد فهد','سارة سالم','عمر عادل'][i],['حلا عدنان','آدم علي','زيد صالح','هبة عامر'][i],['سعد عادل','علي عمر','حسين ماهر','ليلى أحمد'][i]][[1,0,2,3][group.value]]);
@@ -121,46 +118,15 @@ function show(n){
  group.onchange=draw;draw()}
  lucide.createIcons();modal.showModal()}
 if(store['2-1'])att.textContent='مراجعة الحضور';lucide.createIcons()
-const api='https://bclrhjvenxxedhhzhjqn.supabase.co',apikey='sb_publishable_xDg9DzCB7SaN_QhFs8LFCw_6bQwdd0y';
-let session,account,section,urls=[];
-async function call(path,data,blob=false){
-const headers={apikey};if(session)headers.Authorization='Bearer '+session.access_token;
-if(data)headers['Content-Type']=data instanceof File?data.type:'application/json';
-const res=await fetch(api+path,{headers,method:data?'POST':'GET',body:data instanceof File?data:data?JSON.stringify(data):undefined,cache:'no-store'});
-if(!res.ok)throw Error(String(res.status));if(blob)return res.blob();return res.status===204?null:res.json()}
-const rpc=(name,data={})=>call('/rest/v1/rpc/'+name,data);
-function badge(name,verified){
- const el=document.createElement('div');el.className='byline';el.innerHTML='<span class="avatar circle">'+ic('user')+'</span><div><strong></strong><small>صف تجريبي · شعبة تجريبية</small></div>';el.querySelector('strong').textContent=name;
- if(verified)el.querySelector('strong').insertAdjacentHTML('beforeend','<span class="seal" title="حساب معتمد من المدرسة" aria-label="حساب معتمد من المدرسة">'+ic('check')+'</span>');return el}
-function emptyFeed(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];feed.replaceChildren()}
-async function refreshFeed(){
- const auth=session;const data=await rpc('furat_demo_reader');if(auth!==session)return;
- account=data;emptyFeed();author.replaceChildren(badge(data.name,true));postAuthor.replaceChildren(badge(data.name,true));
- loginBox.hidden=true;liveBox.hidden=false;
- document.querySelectorAll('.publishOnly').forEach(el=>el.hidden=!data.allowed);
- note.textContent=data.role==='teacher'&&!data.allowed?'صلاحية النشر بانتظار تفعيل الإدارة.':'';
- if(!data.posts.length)note.textContent+=' لا توجد منشورات في الشعبة حتى الآن.';
- for(const p of data.posts){
- const card=document.createElement('article');card.className='postCard';const when=document.createElement('small'),body=document.createElement('p');when.textContent=new Date(p.created_at).toLocaleString('ar-IQ',{timeZone:'Asia/Baghdad'});body.textContent=p.body;card.append(badge(p.name,p.verified),when,body);feed.append(card);
- if(p.photo)call('/storage/v1/object/authenticated/school-feed/'+p.photo.split('/').map(encodeURIComponent).join('/'),null,true).then(b=>{if(!card.isConnected)return;const im=new Image();im.src=URL.createObjectURL(b);urls.push(im.src);im.alt='صورة الواجب';card.append(im)}).catch(()=>card.append('تعذّر تحميل الصورة'))
- }lucide.createIcons()
+const byline='<div class="byline"><span class="avatar circle">أح</span><div><strong>الأستاذ أحمد حسن <span class="seal" role="img" aria-label="توثيق تجريبي" title="توثيق تجريبي">'+ic('check')+'</span></strong><small>مدرّس الرياضيات · حساب تجريبي</small></div></div>';
+author.innerHTML=postAuthor.innerHTML=byline;
+audience.innerHTML=opts(cl);audience.value='1';
+const postDB=new Promise((ok,fail)=>{const q=indexedDB.open('furatTeacherDemo',1);q.onupgradeneeded=()=>q.result.createObjectStore('posts',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>fail(q.error)});
+async function transact(action){
+ const db=await postDB;
+ return new Promise((ok,fail)=>{const tx=db.transaction('posts','readwrite'),req=action(tx.objectStore('posts'));tx.oncomplete=()=>ok(req.result);tx.onabort=()=>fail(tx.error)})
 }
-loginBox.onsubmit=async e=>{
- e.preventDefault();loginError.textContent='جارٍ التحقق…';loginBtn.disabled=true;
- try{
- session=await call('/auth/v1/token?grant_type=password',{email:rolePick.value+'@furatain.example',password:passInput.value});
- if(session.user.email!==rolePick.value+'@furatain.example')throw Error();
- if(rolePick.value==='teacher'){
- const rows=await call('/rest/v1/teacher_assignments?select=section_id,sections(name,academic_years(active))&teacher_id=eq.'+session.user.id);
- section=rows.find(r=>r.sections?.name==='شعبة تجريبية'&&r.sections.academic_years?.active)?.section_id}
- await refreshFeed();loginError.textContent='';
- }catch{loginError.textContent=session?'تعذّر تحميل الشعبة. راجع صلاحيات الحساب.':'تعذّر الدخول. تأكد من كلمة المرور والاتصال.';session=null}
- finally{passInput.value='';loginBtn.disabled=false}
-};
-logoutBtn.onclick=async()=>{try{await call('/auth/v1/logout?scope=local',{})}catch{}location.reload()};
-reloadBtn.onclick=()=>refreshFeed().catch(()=>note.textContent='تعذّر التحديث. أعد تسجيل الدخول.');
-audience.innerHTML='<option>صف تجريبي · شعبة تجريبية</option>';
-function writePost(photo){if(!account?.allowed)return;writer.showModal();if(photo)pic.click();else postText.focus()}
+function writePost(photo){writer.showModal();if(photo)pic.click();else postText.focus()}
 function clearPhoto(){pic.value='';if(previewPic.src)URL.revokeObjectURL(previewPic.src);previewPic.removeAttribute('src');previewPic.hidden=true;discard.style.display='none';postError.textContent=''}
 clearPhoto();
 pic.onchange=()=>{
@@ -168,16 +134,21 @@ pic.onchange=()=>{
  if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>10*1024*1024){clearPhoto();postError.textContent='اختر صورة JPG أو PNG أو WebP حتى 10 ميغابايت';return}
  postError.textContent='';if(previewPic.src)URL.revokeObjectURL(previewPic.src);previewPic.src=URL.createObjectURL(f);previewPic.hidden=false;discard.style.display='flex'
 }
+function renderPost(p){
+ const card=document.createElement('article');card.className='postCard';card.innerHTML='<div class="row">'+byline+'<button aria-label="حذف المنشور التجريبي" class="push">'+ic('trash-2')+'</button></div><small></small><p></p>';
+ card.querySelector(':scope > small').textContent=cl[p.group]+' · '+new Date(p.id).toLocaleString('ar-IQ')+' · منشور محلي';
+ card.querySelector('p').textContent=p.text;
+ if(p.file){const image=new Image();image.alt='صورة الواجب';image.src=URL.createObjectURL(p.file);card.append(image)}
+ card.querySelector('button').onclick=async()=>{if(confirm('حذف هذا المنشور من الجهاز؟')){await transact(s=>s.delete(p.id));if(p.file)URL.revokeObjectURL(card.querySelector('img').src);card.remove()}};
+ feed.prepend(card);lucide.createIcons()
+}
+transact(s=>s.getAll()).then(list=>list.forEach(renderPost)).catch(()=>postError.textContent='التخزين المحلي غير متاح');
 postForm.onsubmit=async e=>{
- e.preventDefault();if(!account?.allowed||!section){postError.textContent='تعذّر تحديد صلاحية الشعبة';return}
- const file=pic.files[0],text=postText.value.trim();if(!text&&!file){postError.textContent='أضف نصاً أو صورة';return}
- sendPost.disabled=true;let path,id;
- try{
- if(file){await previewPic.decode();path=session.user.id+'/'+crypto.randomUUID()+'.'+({'image/png':'png','image/webp':'webp','image/jpeg':'jpg'})[file.type];await call('/storage/v1/object/school-feed/'+path,file)}
- id=await rpc('publish_school_post',{p_section:section,p_body:text||'صورة الواجب'});
- if(path)await rpc('register_post_attachment',{p_post:id,p_path:path,p_students:[]});
- clearPhoto();postText.value='';writer.close();await refreshFeed()
- }catch{if(id){writer.close();clearPhoto();postText.value='';note.textContent='تم نشر النص. تحقق من ظهور المرفق قبل إعادة المحاولة.'}else postError.textContent='تعذّر النشر. راجع الاتصال والصلاحيات.'}
+ e.preventDefault();const text=postText.value.trim(),file=pic.files[0];
+ if(!text&&!file){postError.textContent='اكتب منشوراً أو أضف صورة';return}
+ sendPost.disabled=true;
+ try{if(file)await previewPic.decode();const item={id:Date.now(),text,file,group:audience.value};await transact(s=>s.add(item));renderPost(item);clearPhoto();postText.value='';writer.close();feed.scrollIntoView({behavior:'smooth',block:'nearest'})}
+ catch{postError.textContent='تعذّر حفظ المنشور. تحقق من الصورة ومساحة الجهاز.'}
  finally{sendPost.disabled=false}
 }
 lucide.createIcons()
