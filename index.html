@@ -40,6 +40,36 @@ dialog select{cursor:pointer}
 </style>
 <aside id="nav"></aside><main><header><button class="mobile" onclick="nav.classList.add('open')" aria-label="القائمة"><i data-lucide="menu"></i></button><h2>الرئيسية</h2><button class="push circle" aria-label="الإشعارات" onclick="show(8)"><i data-lucide="bell"></i></button><button onclick="show(9)"><span class="avatar circle">أح</span><b class="desktop">أحمد حسن</b><i data-lucide="chevron-down"></i></button></header>
 <section class="hero"><div class="row date"><i data-lucide="calendar-days"></i>الأحد، 27 كانون الأول 2026</div><h1>صباح الخير، أستاذ أحمد</h1><p>عندك اليوم <b>4 حصص</b> في مادة الرياضيات.</p><button class="primary" onclick="show(2)"><i data-lucide="clipboard-check"></i><span id="att">تسجيل الحضور</span></button></section>
+<style>
+.compose,.postCard{margin-top:20px;padding:18px 22px}
+.compose{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.byline{display:flex;gap:10px;align-items:center}
+.byline strong{display:flex;align-items:center;gap:6px}
+.seal{width:19px;height:19px;background:#1678ee;color:white;display:inline-grid;place-items:center;clip-path:polygon(50% 0,61% 8%,75% 6%,82% 18%,94% 25%,92% 39%,100% 50%,92% 61%,94% 75%,82% 82%,75% 94%,61% 92%,50% 100%,39% 92%,25% 94%,18% 82%,6% 75%,8% 61%,0 50%,8% 39%,6% 25%,18% 18%,25% 6%,39% 8%)}
+.seal svg{width:13px;height:13px;stroke-width:4}
+.compose .prompt{flex:1;background:#f2f5fb;border:1px solid #e4eaf5;color:#415679;padding:13px 17px;min-width:170px}
+.photoBtn{color:#12684e;background:#eaf8f3;font-weight:bold}
+#writer .byline{margin:16px 0}
+#writer textarea{resize:vertical;min-height:104px;margin-bottom:6px}
+#writer .primary{width:100%;margin:12px 0}
+#writer img,.postCard img{width:100%;max-height:410px;object-fit:contain;border-radius:12px;background:#f4f7fb;margin-top:12px}
+.postCard p{white-space:pre-wrap;overflow-wrap:anywhere;color:inherit;margin:15px 0 0}
+.postCard small{font-size:13px}
+#writer small{line-height:1.6}
+#postError{color:#ad2738}
+@media(max-width:660px){.compose{gap:10px;padding:14px}.compose .byline{width:100%}.compose button{font-size:14px}.compose .prompt{min-width:120px;padding:12px}.compose .photoBtn{gap:5px}}
+</style>
+<article class="compose"><div id="author"></div><button class="prompt" onclick="writePost(false)"><i data-lucide="square-pen"></i>إنشاء منشور</button><button class="photoBtn" onclick="writePost(true)"><i data-lucide="image-plus"></i>صورة واجب</button></article>
+<section id="feed"></section>
+<dialog id="writer"><div class="row"><h3>إنشاء منشور</h3><button class="push" aria-label="إغلاق" onclick="writer.close()"><i data-lucide="x"></i></button></div>
+<form id="postForm"><div id="postAuthor"></div>
+<label for="audience">الشعبة المستهدفة</label><select id="audience"></select>
+<label for="postText">نص المنشور</label><textarea maxlength="3000" id="postText" placeholder="اكتب الواجب أو التبليغ هنا…"></textarea>
+<input type="file" hidden id="pic" accept="image/jpeg,image/png,image/webp">
+<div class="row"><button type="button" class="photoBtn" onclick="pic.click()"><i data-lucide="image-plus"></i>إضافة صورة</button><button id="discard" type="button" class="push" onclick="clearPhoto()">إزالة الصورة</button></div>
+<img hidden id="previewPic" alt="معاينة صورة الواجب">
+<small>معاينة محلية فقط. لن يصل المنشور للطلاب. استخدم صورة للواجب دون بيانات شخصية.</small><small id="postError" role="alert"></small>
+<button id="sendPost" class="primary"><i data-lucide="send"></i>نشر تجريبي</button></form></dialog>
 <div class="grid"><article><div class="row"><h3>حصص اليوم</h3><button class="link push" onclick="show(1)">الجدول الأسبوعي <i data-lucide="arrow-left"></i></button></div><div id="lessons"></div></article><article><h3>إجراءات سريعة</h3><div id="quick"></div></article></div><small style="margin:18px 4px">معاينة ببيانات تجريبية · التغييرات محلية على هذا الجهاز</small></main>
 <dialog id="modal"><div class="row"><h3 id="heading"></h3><button class="push" onclick="modal.close()" aria-label="إغلاق"><i data-lucide="x"></i></button></div><div id="panel"></div><p id="msg" role="status"></p></dialog>
 <script>/**
@@ -88,4 +118,38 @@ function show(n){
  group.onchange=draw;draw()}
  lucide.createIcons();modal.showModal()}
 if(store['2-1'])att.textContent='مراجعة الحضور';lucide.createIcons()
+const byline='<div class="byline"><span class="avatar circle">أح</span><div><strong>الأستاذ أحمد حسن <span class="seal" role="img" aria-label="توثيق تجريبي" title="توثيق تجريبي">'+ic('check')+'</span></strong><small>مدرّس الرياضيات · حساب تجريبي</small></div></div>';
+author.innerHTML=postAuthor.innerHTML=byline;
+audience.innerHTML=opts(cl);audience.value='1';
+const postDB=new Promise((ok,fail)=>{const q=indexedDB.open('furatTeacherDemo',1);q.onupgradeneeded=()=>q.result.createObjectStore('posts',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>fail(q.error)});
+async function transact(action){
+ const db=await postDB;
+ return new Promise((ok,fail)=>{const tx=db.transaction('posts','readwrite'),req=action(tx.objectStore('posts'));tx.oncomplete=()=>ok(req.result);tx.onabort=()=>fail(tx.error)})
+}
+function writePost(photo){writer.showModal();if(photo)pic.click();else postText.focus()}
+function clearPhoto(){pic.value='';if(previewPic.src)URL.revokeObjectURL(previewPic.src);previewPic.removeAttribute('src');previewPic.hidden=true;discard.style.display='none';postError.textContent=''}
+clearPhoto();
+pic.onchange=()=>{
+ const f=pic.files[0];if(!f)return clearPhoto();
+ if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>10*1024*1024){clearPhoto();postError.textContent='اختر صورة JPG أو PNG أو WebP حتى 10 ميغابايت';return}
+ postError.textContent='';if(previewPic.src)URL.revokeObjectURL(previewPic.src);previewPic.src=URL.createObjectURL(f);previewPic.hidden=false;discard.style.display='flex'
+}
+function renderPost(p){
+ const card=document.createElement('article');card.className='postCard';card.innerHTML='<div class="row">'+byline+'<button aria-label="حذف المنشور التجريبي" class="push">'+ic('trash-2')+'</button></div><small></small><p></p>';
+ card.querySelector(':scope > small').textContent=cl[p.group]+' · '+new Date(p.id).toLocaleString('ar-IQ')+' · منشور محلي';
+ card.querySelector('p').textContent=p.text;
+ if(p.file){const image=new Image();image.alt='صورة الواجب';image.src=URL.createObjectURL(p.file);card.append(image)}
+ card.querySelector('button').onclick=async()=>{if(confirm('حذف هذا المنشور من الجهاز؟')){await transact(s=>s.delete(p.id));if(p.file)URL.revokeObjectURL(card.querySelector('img').src);card.remove()}};
+ feed.prepend(card);lucide.createIcons()
+}
+transact(s=>s.getAll()).then(list=>list.forEach(renderPost)).catch(()=>postError.textContent='التخزين المحلي غير متاح');
+postForm.onsubmit=async e=>{
+ e.preventDefault();const text=postText.value.trim(),file=pic.files[0];
+ if(!text&&!file){postError.textContent='اكتب منشوراً أو أضف صورة';return}
+ sendPost.disabled=true;
+ try{if(file)await previewPic.decode();const item={id:Date.now(),text,file,group:audience.value};await transact(s=>s.add(item));renderPost(item);clearPhoto();postText.value='';writer.close();feed.scrollIntoView({behavior:'smooth',block:'nearest'})}
+ catch{postError.textContent='تعذّر حفظ المنشور. تحقق من الصورة ومساحة الجهاز.'}
+ finally{sendPost.disabled=false}
+}
+lucide.createIcons()
 </script></html>
